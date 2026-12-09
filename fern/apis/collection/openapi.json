@@ -2,7 +2,7 @@
   "info": {
     "title": "Agreed API",
     "version": "1.0.0",
-    "description": "The Agreed API is organized around REST. It has predictable resource-oriented URLs, accepts JSON-encoded request bodies (OAuth endpoints also accept form-encoded bodies), returns JSON, and uses standard HTTP response codes and verbs.\n\n**Base URL:** `https://agreed.net`\n\n## We support two integration pathways\n\n1. **Zapier, ChatGPT, Claude and other apps:** OAuth 2.0 (authorization code flow, with refresh tokens).\n    \n2. **Custom scripts and direct API requests:** a personal API key (Bearer token).\n    \n\n---\n\n## 🔑 Authentication\n\nEvery API request sends a Bearer token in the `Authorization` header:\n\n```\nAuthorization: Bearer <token>\n\n ```\n\nThe token is either an **OAuth access token** (starts with `agrat_`) or a **personal API key** (starts with `agr_`). Both identify the same Agreed account and have the same access.\n\n### 1\\. Personal API key\n\nFor scripts or direct REST requests.\n\n**How to get your API key:**\n\n1. Log in to your Agreed account.\n    \n2. Go to **Settings → Integrations → Claude**.\n    \n3. Create a new key and copy it. It is shown only once.\n    \n4. Send it as `Authorization: Bearer agr_…`\n    \n\nKeys don't expire. Delete a key in the same place to revoke it.\n\n### 2\\. OAuth 2.0 (Zapier and other apps)\n\nAgreed is a standard OAuth 2.0 authorization server.\n\n|  |  |\n| --- | --- |\n| Discovery document | `GET /.well-known/oauth-authorization-server` |\n| Authorization URL | `https://agreed.net/oauth/authorize` |\n| Token URL | `https://agreed.net/api/oauth/token` |\n| Revocation URL | `https://agreed.net/api/oauth/revoke` |\n| Scope | `mcp` |\n| Grant types | `authorization_code`, `refresh_token` |\n| PKCE | `S256`. Required for public clients (no secret); optional for confidential clients (with a client secret) |\n| Access token lifetime | 1 hour (`expires_in: 3600`) |\n| Refresh token lifetime | 30 days. Refresh tokens rotate: each refresh returns a new pair and the old refresh token stops working |\n\n**Flow:**\n\n1. Send the user to the Authorization URL. They sign in to Agreed and click **Allow** on the consent screen.\n    \n2. Agreed redirects back to your `redirect_uri` with `?code=…&state=…`.\n    \n3. Exchange the code at the Token URL for an `access_token` and `refresh_token`.\n    \n4. Call the API with `Authorization: Bearer` . When it expires, use the refresh token.\n    \n\nUsers can disconnect an app at any time in **Settings → Integrations**.\n\n---\n\n## ⚡ Webhooks (instant triggers)\n\nSubscribe a URL to an event and Agreed sends a `POST` to it with JSON every time the event happens.\n\n| Event | When |\n| --- | --- |\n| `document.viewed` | A recipient opened the document for the first time |\n| `document.signed` | A recipient finished signing their part |\n| `document.completed` | Every recipient has signed |\n\n**Delivery:**\n\n- `POST` with `Content-Type: application/json`, `User-Agent: Agreed-Webhooks/1.0`\n    \n- Headers `X-Agreed-Event` (event type), `X-Agreed-Delivery` (delivery id), `X-Agreed-Signature`\n    \n- Any 2xx response counts as delivered. Otherwise Agreed retries after 5 seconds and again after 30 seconds. The timeout is 10 seconds per attempt.\n    \n- Each event is sent once per subscription. Use the payload `id` to de-duplicate.\n    \n\n**Signature:** `X-Agreed-Signature: t=,v1=`, where `v1 = HMAC-SHA256(secret, \".\")`. The signing secret of an endpoint is shown in **Settings → Integrations → Webhooks**.\n\n**Payload:**\n\n``` json\n{\n  \"id\": \"cmwsy9ji40001jzeyuno2yuxp\",\n  \"type\": \"document.signed\",\n  \"createdAt\": \"2026-11-23T07:34:09.917Z\",\n  \"data\": {\n    \"document\": { \"id\": \"…\", \"name\": \"Non-Disclosure Agreement\", \"status\": \"sent\", \"url\": \"https://agreed.net/documents/…\" },\n    \"recipient\": { \"id\": \"…\", \"email\": \"jane@example.com\", \"firstName\": \"Jane\", \"lastName\": \"Doe\", \"viewedAt\": \"…\", \"signedAt\": \"…\" }\n  }\n}\n\n ```\n\n`document.completed` has no `recipient` object.\n\n---\n\n## Errors\n\nErrors return a JSON body `{ \"error\": \"...\", \"error_description\": \"...\" }` (or `{ \"error\": \"...\" }`).\n\n| Code | Meaning |\n| --- | --- |\n| 200 / 201 | Success |\n| 400 | Invalid request (missing or wrong parameters) |\n| 401 | Missing, invalid or expired token (`invalid_token`) or bad client credentials (`invalid_client`) |\n| 404 | Not found |\n| 429 | Too many requests. Slow down and retry |\n| 500 | Something went wrong on our side |\n\n## Rate limits\n\n- Token endpoint: 60 requests per minute per IP\n    \n- Webhook subscriptions: 30 per minute per account; at most 50 webhook endpoints per account"
+    "description": "The Agreed API is organized around REST. It has predictable resource-oriented URLs, accepts JSON-encoded request bodies (OAuth endpoints also accept form-encoded bodies), returns JSON, and uses standard HTTP response codes and verbs.\n\n**Base URL:** `https://app.agreed.net`\n\n## We support two integration pathways\n\n1. **Zapier, ChatGPT, Claude and other apps:** OAuth 2.0 (authorization code flow, with refresh tokens).\n    \n2. **Custom scripts and direct API requests:** a personal API key (Bearer token).\n    \n\n---\n\n## 🔑 Authentication\n\nEvery API request sends a Bearer token in the `Authorization` header:\n\n```\nAuthorization: Bearer <token>\n\n ```\n\nThe token is either an **OAuth access token** (starts with `agrat_`) or a **personal API key** (starts with `agr_`). Both identify the same Agreed account and have the same access.\n\n### 1\\. Personal API key\n\nFor scripts or direct REST requests.\n\n**How to get your API key:**\n\n1. Log in to your Agreed account.\n    \n2. Go to **Settings → Integrations → Claude**.\n    \n3. Create a new key and copy it. It is shown only once.\n    \n4. Send it as `Authorization: Bearer agr_…`\n    \n\nKeys don't expire. Delete a key in the same place to revoke it.\n\n### 2\\. OAuth 2.0 (Zapier and other apps)\n\nAgreed is a standard OAuth 2.0 authorization server.\n\n|  |  |\n| --- | --- |\n| Discovery document | `GET /.well-known/oauth-authorization-server` |\n| Authorization URL | `https://app.agreed.net/oauth/authorize` |\n| Token URL | `https://app.agreed.net/api/oauth/token` |\n| Revocation URL | `https://app.agreed.net/api/oauth/revoke` |\n| Scope | `mcp` |\n| Grant types | `authorization_code`, `refresh_token` |\n| PKCE | `S256`. Required for public clients (no secret); optional for confidential clients (with a client secret) |\n| Access token lifetime | 1 hour (`expires_in: 3600`) |\n| Refresh token lifetime | 30 days. Refresh tokens rotate: each refresh returns a new pair and the old refresh token stops working |\n\n**Flow:**\n\n1. Send the user to the Authorization URL. They sign in to Agreed and click **Allow** on the consent screen.\n    \n2. Agreed redirects back to your `redirect_uri` with `?code=…&state=…`.\n    \n3. Exchange the code at the Token URL for an `access_token` and `refresh_token`.\n    \n4. Call the API with `Authorization: Bearer` . When it expires, use the refresh token.\n    \n\nUsers can disconnect an app at any time in **Settings → Integrations**.\n\n---\n\n## ⚡ Webhooks (instant triggers)\n\nSubscribe a URL to an event and Agreed sends a `POST` to it with JSON every time the event happens.\n\n| Event | When |\n| --- | --- |\n| `document.viewed` | A recipient opened the document for the first time |\n| `document.signed` | A recipient finished signing their part |\n| `document.completed` | Every recipient has signed |\n\n**Delivery:**\n\n- `POST` with `Content-Type: application/json`, `User-Agent: Agreed-Webhooks/1.0`\n    \n- Headers `X-Agreed-Event` (event type), `X-Agreed-Delivery` (delivery id), `X-Agreed-Signature`\n    \n- Any 2xx response counts as delivered. Otherwise Agreed retries after 5 seconds and again after 30 seconds. The timeout is 10 seconds per attempt.\n    \n- Each event is sent once per subscription. Use the payload `id` to de-duplicate.\n    \n\n**Signature:** `X-Agreed-Signature: t=,v1=`, where `v1 = HMAC-SHA256(secret, \".\")`. The signing secret of an endpoint is shown in **Settings → Integrations → Webhooks**.\n\n**Payload:**\n\n``` json\n{\n  \"id\": \"cmwsy9ji40001jzeyuno2yuxp\",\n  \"type\": \"document.signed\",\n  \"createdAt\": \"2026-11-23T07:34:09.917Z\",\n  \"data\": {\n    \"document\": { \"id\": \"…\", \"name\": \"Non-Disclosure Agreement\", \"status\": \"sent\", \"url\": \"https://app.agreed.net/documents/…\" },\n    \"recipient\": { \"id\": \"…\", \"email\": \"jane@example.com\", \"firstName\": \"Jane\", \"lastName\": \"Doe\", \"viewedAt\": \"…\", \"signedAt\": \"…\" }\n  }\n}\n\n ```\n\n`document.completed` has no `recipient` object.\n\n---\n\n## Errors\n\nErrors return a JSON body `{ \"error\": \"...\", \"error_description\": \"...\" }` (or `{ \"error\": \"...\" }`).\n\n| Code | Meaning |\n| --- | --- |\n| 200 / 201 | Success |\n| 400 | Invalid request (missing or wrong parameters) |\n| 401 | Missing, invalid or expired token (`invalid_token`) or bad client credentials (`invalid_client`) |\n| 404 | Not found |\n| 429 | Too many requests. Slow down and retry |\n| 500 | Something went wrong on our side |\n\n## Rate limits\n\n- Token endpoint: 60 requests per minute per IP\n    \n- Webhook subscriptions: 30 per minute per account; at most 50 webhook endpoints per account"
   },
   "tags": [
     {
@@ -639,7 +639,7 @@
                         "data": {
                           "document": {
                             "id": "cmdoc123",
-                            "url": "https://agreed.net/documents/cmdoc123",
+                            "url": "https://app.agreed.net/documents/cmdoc123",
                             "name": "Non-Disclosure Agreement",
                             "status": "sent"
                           },
@@ -915,18 +915,18 @@
                 "examples": {
                   "200_OK": {
                     "value": {
-                      "issuer": "https://agreed.net",
-                      "token_endpoint": "https://agreed.net/api/oauth/token",
+                      "issuer": "https://app.agreed.net",
+                      "token_endpoint": "https://app.agreed.net/api/oauth/token",
                       "scopes_supported": [
                         "mcp"
                       ],
-                      "revocation_endpoint": "https://agreed.net/api/oauth/revoke",
+                      "revocation_endpoint": "https://app.agreed.net/api/oauth/revoke",
                       "grant_types_supported": [
                         "authorization_code",
                         "refresh_token"
                       ],
-                      "registration_endpoint": "https://agreed.net/api/oauth/register",
-                      "authorization_endpoint": "https://agreed.net/oauth/authorize",
+                      "registration_endpoint": "https://app.agreed.net/api/oauth/register",
+                      "authorization_endpoint": "https://app.agreed.net/oauth/authorize",
                       "response_types_supported": [
                         "code"
                       ],
@@ -1404,7 +1404,7 @@
                         "data": {
                           "document": {
                             "id": "cmdoc123",
-                            "url": "https://agreed.net/documents/cmdoc123",
+                            "url": "https://app.agreed.net/documents/cmdoc123",
                             "name": "Non-Disclosure Agreement",
                             "status": "sent"
                           },
@@ -1789,7 +1789,7 @@
                         "data": {
                           "document": {
                             "id": "cmdoc123",
-                            "url": "https://agreed.net/documents/cmdoc123",
+                            "url": "https://app.agreed.net/documents/cmdoc123",
                             "name": "Non-Disclosure Agreement",
                             "status": "sent"
                           },
@@ -2174,7 +2174,7 @@
                         "data": {
                           "document": {
                             "id": "cmdoc123",
-                            "url": "https://agreed.net/documents/cmdoc123",
+                            "url": "https://app.agreed.net/documents/cmdoc123",
                             "name": "Non-Disclosure Agreement",
                             "status": "sent"
                           },
@@ -2252,7 +2252,7 @@
   "openapi": "3.1.0",
   "servers": [
     {
-      "url": "https://agreed.net"
+      "url": "https://app.agreed.net"
     }
   ],
   "security": [

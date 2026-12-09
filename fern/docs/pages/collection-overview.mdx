@@ -4,7 +4,7 @@ title: Overview
 
 The Agreed API is organized around REST. It has predictable resource-oriented URLs, accepts JSON-encoded request bodies (OAuth endpoints also accept form-encoded bodies), returns JSON, and uses standard HTTP response codes and verbs.
 
-**Base URL:** `https://agreed.net`
+**Base URL:** `https://app.agreed.net`
 
 ## We support two integration pathways
 
@@ -87,9 +87,9 @@ Agreed is a standard OAuth 2.0 authorization server.
 |  |  |
 | --- | --- |
 | Discovery document | `GET /.well-known/oauth-authorization-server` |
-| Authorization URL | `https://agreed.net/oauth/authorize` |
-| Token URL | `https://agreed.net/api/oauth/token` |
-| Revocation URL | `https://agreed.net/api/oauth/revoke` |
+| Authorization URL | `https://app.agreed.net/oauth/authorize` |
+| Token URL | `https://app.agreed.net/api/oauth/token` |
+| Revocation URL | `https://app.agreed.net/api/oauth/revoke` |
 | Scope | `mcp` |
 | Grant types | `authorization_code`, `refresh_token` |
 | PKCE | `S256`. Required for public clients (no secret); optional for confidential clients (with a client secret) |
@@ -145,7 +145,7 @@ Subscribe a URL to an event and Agreed sends a `POST` to it with JSON every time
   "type": "document.signed",
   "createdAt": "2026-11-23T07:34:09.917Z",
   "data": {
-    "document": { "id": "…", "name": "Non-Disclosure Agreement", "status": "sent", "url": "https://agreed.net/documents/…" },
+    "document": { "id": "…", "name": "Non-Disclosure Agreement", "status": "sent", "url": "https://app.agreed.net/documents/…" },
     "recipient": { "id": "…", "email": "jane@example.com", "firstName": "Jane", "lastName": "Doe", "viewedAt": "…", "signedAt": "…" }
   }
 }
@@ -161,7 +161,7 @@ Subscribe a URL to an event and Agreed sends a `POST` to it with JSON every time
   "type": "document.signed",
   "createdAt": "2026-11-23T07:34:09.917Z",
   "data": {
-    "document": { "id": "…", "name": "Non-Disclosure Agreement", "status": "sent", "url": "https://agreed.net/documents/…" },
+    "document": { "id": "…", "name": "Non-Disclosure Agreement", "status": "sent", "url": "https://app.agreed.net/documents/…" },
     "recipient": { "id": "…", "email": "jane@example.com", "firstName": "Jane", "lastName": "Doe", "viewedAt": "…", "signedAt": "…" }
   }
 }
@@ -177,7 +177,7 @@ Subscribe a URL to an event and Agreed sends a `POST` to it with JSON every time
   "type": "document.signed",
   "createdAt": "2026-11-23T07:34:09.917Z",
   "data": {
-    "document": { "id": "…", "name": "Non-Disclosure Agreement", "status": "sent", "url": "https://agreed.net/documents/…" },
+    "document": { "id": "…", "name": "Non-Disclosure Agreement", "status": "sent", "url": "https://app.agreed.net/documents/…" },
     "recipient": { "id": "…", "email": "jane@example.com", "firstName": "Jane", "lastName": "Doe", "viewedAt": "…", "signedAt": "…" }
   }
 }
@@ -193,7 +193,7 @@ Subscribe a URL to an event and Agreed sends a `POST` to it with JSON every time
   "type": "document.signed",
   "createdAt": "2026-11-23T07:34:09.917Z",
   "data": {
-    "document": { "id": "…", "name": "Non-Disclosure Agreement", "status": "sent", "url": "https://agreed.net/documents/…" },
+    "document": { "id": "…", "name": "Non-Disclosure Agreement", "status": "sent", "url": "https://app.agreed.net/documents/…" },
     "recipient": { "id": "…", "email": "jane@example.com", "firstName": "Jane", "lastName": "Doe", "viewedAt": "…", "signedAt": "…" }
   }
 }
@@ -209,7 +209,7 @@ Subscribe a URL to an event and Agreed sends a `POST` to it with JSON every time
   "type": "document.signed",
   "createdAt": "2026-11-23T07:34:09.917Z",
   "data": {
-    "document": { "id": "…", "name": "Non-Disclosure Agreement", "status": "sent", "url": "https://agreed.net/documents/…" },
+    "document": { "id": "…", "name": "Non-Disclosure Agreement", "status": "sent", "url": "https://app.agreed.net/documents/…" },
     "recipient": { "id": "…", "email": "jane@example.com", "firstName": "Jane", "lastName": "Doe", "viewedAt": "…", "signedAt": "…" }
   }
 }

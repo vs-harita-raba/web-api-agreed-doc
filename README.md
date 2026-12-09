@@ -2,7 +2,7 @@
 
 API documentation for the Agreed public API, which the Agreed Zapier integration uses. It's a Postman collection, published as the API docs linked from the Zapier developer platform.
 
-Base URL: `https://agreed.net`
+Base URL: `https://app.agreed.net`
 
 ## Files
 
@@ -47,10 +47,10 @@ Leave the environment's secret values (tokens, client secret) empty before publi
 | Setting | Value |
 |---|---|
 | Authentication | OAuth v2 |
-| Authorization URL | `https://agreed.net/oauth/authorize` |
-| Access / refresh token URL | `POST https://agreed.net/api/oauth/token` |
+| Authorization URL | `https://app.agreed.net/oauth/authorize` |
+| Access / refresh token URL | `POST https://app.agreed.net/api/oauth/token` |
 | Scope | `mcp` |
-| Test | `GET https://agreed.net/api/v1/me` |
+| Test | `GET https://app.agreed.net/api/v1/me` |
 | Connection label | `{{bundle.inputData.email}}` |
 | Triggers | REST Hook: subscribe/unsubscribe/perform list as above |
 
